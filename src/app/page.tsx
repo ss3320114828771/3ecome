@@ -1,65 +1,74 @@
-import Image from "next/image";
+// src/app/page.tsx
+import Navbar from './components/Navbar'; // Adjusted path to ensure it finds the file
+import PolyButton from './components/PolyButton'; // Adjusted path
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <main className="min-h-screen bg-slate-50">
+      <Navbar />
+      
+      {/* Hero Section */}
+      <section className="pt-32 pb-20 px-6 container mx-auto grid lg:grid-cols-2 gap-12 items-center">
+        <div className="animate-gradient-x">
+          <h1 className="text-7xl font-black leading-tight text-slate-900">
+            Premium <br /> 
+            <span className="text-transparent bg-clip-text bg-linear-to-r from-blue-600 to-purple-600">
+              Poly-Featured
+            </span> 
+            <br /> Experience
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="mt-6 text-gray-500 text-xl max-w-lg">
+            Curated style and high-end digital architecture by Sajid. Merging modern 
+            minimalism with explosive colors.
           </p>
+          <div className="mt-10 flex flex-wrap">
+            <PolyButton text="Explore" variant="blue" />
+            <PolyButton text="Collections" variant="purple" />
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        {/* Floating Image Gallery */}
+        <div className="relative h-150 flex items-center justify-center">
+          <div className="absolute top-0 left-0 w-64 h-80 rounded-[3rem] overflow-hidden shadow-2xl animate-float">
+            <img src="/sajid.jpeg" className="w-full h-full object-cover" alt="Sajid" />
+          </div>
+          <div className="absolute bottom-0 right-0 w-64 h-80 rounded-[3rem] overflow-hidden shadow-2xl animate-float [animation-delay:2s]">
+            <img src="/n1.jpeg" className="w-full h-full object-cover" alt="Fashion" />
+          </div>
+          <div className="w-48 h-48 bg-linear-to-tr from-yellow-400 to-orange-500 rounded-full blur-3xl opacity-30 animate-pulse" />
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* E-commerce Articles */}
+      <section className="bg-white py-24 px-6">
+        <div className="container mx-auto max-w-4xl">
+          <div className="border-l-8 border-blue-600 pl-8 mb-16">
+            <h2 className="text-4xl font-bold mb-4">The Evolution of Modern Retail</h2>
+            <p className="text-gray-600 leading-relaxed text-lg">
+              Introduction: In the digital age, an e-commerce platform is more than a store—it is a brand's digital soul. 
+              Our "Poly-Featured" approach ensures that every pixel serves a purpose, from the rapid-load Next.js 
+              framework to the stunning Tailwind-driven animations that guide the user's eye.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-8">
+            <div className="p-8 bg-slate-50 rounded-3xl border border-gray-100">
+              <h3 className="text-2xl font-bold text-purple-600 mb-4">Stunning Aesthetics</h3>
+              <p className="text-gray-500">
+                We utilize natural imagery and high-contrast gradients to create a visual hierarchy 
+                that keeps customers engaged and decreases bounce rates.
+              </p>
+            </div>
+            <div className="p-8 bg-slate-50 rounded-3xl border border-gray-100">
+              <h3 className="text-2xl font-bold text-orange-600 mb-4">Advanced Animation</h3>
+              <p className="text-gray-500">
+                Smooth transitions and floating elements create a premium feel, signaling to 
+                the customer that they are interacting with a high-quality, professional brand.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
   );
 }
